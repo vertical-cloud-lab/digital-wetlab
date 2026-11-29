@@ -151,6 +151,8 @@ mixing. The 11-02 plan left the choice open ("decision 4") and asked only that e
 - **After the 72 h,** the photos go to Claude as zips in a draft release of this repo, not in a comment:
   [`photos-to-claude.md`](photos-to-claude.md). Plate A's photos are in the draft release `plate-a-photos`;
   the list and the gaps are in [`plate-a-photos/`](plate-a-photos/README.md).
+  What the run showed, what's still unknown and what to do next are in
+  [`plate-a-results/`](plate-a-results/README.md).
 
 ## Checked, and not checked
 

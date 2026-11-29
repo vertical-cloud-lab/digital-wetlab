@@ -139,8 +139,9 @@ in the photo, as the plate map says, which confirms the grid.
 - **Can't tell from this photo:** B5, C4 and C2 (glare), G2, and B10, D11, D12, B12 and F12. The phone looks
   into columns 10–12 at a slant, so it sees their walls, not their floors.
 
-This is one look at one photo, by eye. Measuring every well in every photo against its own start, and against
-the blanks, is the analysis still to do.
+This is one look at one photo, by eye. **The measurement of every well in every photo is now in
+[`../plate-a-results/`](../plate-a-results/README.md)** (11-29), with what the run showed, what's still
+unknown and what to do next.
 
 ## For the analysis
 
