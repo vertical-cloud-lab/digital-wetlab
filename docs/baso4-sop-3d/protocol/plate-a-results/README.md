@@ -36,10 +36,10 @@ first measurement of every well in every photo, set against each well's composit
    is well past saturation, it's 0.55 with the mass (p = 0.005) and 0.35 with SI (p = 0.09). For the
    phone, in this light, **the detection limit lies somewhere between about 12 and 110 µg a well.**
 5. **Nothing grew in the photos taken through the wrap.** In each of the three runs of photos, the
-   median 2–4 mM well with NaCl changed by less than 0.4 L*, like the NaCl blanks. Between the two
+   median 2–4 mM well with NaCl ended within 0.4 L* of where it started, like the NaCl blanks. Between the two
    photos without the wrap (21:51 on 11-16 and 13:51 on 11-20) they did get whiter: by 8.5 L*
    (median), against −0.4 to +1.4 L* for the other groups of wells (p = 4 × 10⁻⁵). So the deposit formed or settled
-   during the 72 h, but the photos can't say when. The wrap's glare washes out most of these wells, and
+   during the 72 h, but the photos can't say when. The wrap's glare washes out many of these wells, and
    the two gaps leave 26.5 h with no photos at all.
 6. **The wrap fogged over the wells without NaCl, water blanks included.** In the first run of photos
    (0–4.7 h), the 20 wells without NaCl got brighter by 3.9 L* (median); the 64 with NaCl didn't
@@ -58,7 +58,7 @@ first measurement of every well in every photo, set against each well's composit
    deposit, so whatever sulfate the NaCl carries didn't make visible barite.
 8. **What the run showed about the method:**
    - **The fill by hand worked,** but it doubled the design's concentrations (5 drops a well instead of
-     the robot's 10 × 20 µL), and the drop size was never measured.
+     the robot's 200 µL in 20 µL steps), and the drop weighings weren't posted.
    - **The phone missed the first minutes** (it went on after the fill), and **stopped twice** (10.6 h
      and 15.9 h with no photos). **The picture jumped nine times**; the plate was registered again
      after each jump.
@@ -92,8 +92,8 @@ B5, C4, B10, F12, B12, D12 and A6, reflections cover most of the floor in both p
 
 ![Changes under the wrap within each run of photos](under_wrap_time_course.png)
 
-*Changes in brightness within each run of photos, each run zeroed at its own start (the camera moved at
-the gaps, so the runs can't be joined). Only the water blanks change, and their wells have no barium or
+*Changes in brightness within each run of photos, each run zeroed at its own start (the picture jumped
+at the start of runs 2 and 3, so the runs can't be joined). Only the water blanks change, and their wells have no barium or
 sulfate: it's the wrap fogging.*
 
 ## What's still unknown
@@ -136,16 +136,18 @@ off. Then a Claude run can redo this analysis with the real concentrations and t
 
 **2. Run plate A again only after fixing what hid the answer.** As a repeat it would give the same
 blind spots. What to change:
-- **Seal it with a clear adhesive seal**, not wrap (on the [shopping list](../../shopping-list.md)). That
-  stops the fog and the evaporation.
-- **Put the same NaCl in every well**, or at least in every water blank, so all wells have the same
-  vapour pressure. That's also the swamping-electrolyte design the 11-02 plan recommends.
+- **Seal it with a clear adhesive seal**, not wrap (on the [shopping list](../../shopping-list.md)). It
+  closes each well on its own, so wells can't trade water, and it lies flat, so it reflects less. It
+  can still fog if the plate is warmer than the air above it, so check that in the dry run.
+- **Give every well under one cover the same NaCl,** so they all have the same vapour pressure. That's
+  also the swamping-electrolyte design the 11-02 plan recommends. To compare with and without NaCl,
+  use separate plates, or the adhesive seal.
 - **Fill it with the OT-2** ([the protocol](../README.md) is written and simulated), or with a
   calibrated pipette. Volumes are then known, and each well's start is logged to the second.
 - **Start the camera before the first sulfate**, from somewhere the pipette can't reach (the lid camera
   over slot 7), with the light diffuse and the view straight down. Keep it powered, and turn off app
   timeouts and updates so there are no gaps.
-- **Put the wells where they can be seen.** Three quarters of plate A's wells could make 12 µg or less,
+- **Put the wells where they can be seen.** Three quarters of plate A's pairs could make 12 µg or less,
   below what the phone could see. Concentrate the wells between about 1 and 4 mM of each ion, where
   each well can make 50–230 µg, in replicates.
 
