@@ -11,7 +11,9 @@ first measurement of every well in every photo, set against each well's composit
 
 1. **The four 20 mM controls (D5, C7, G8, A9) turned white at once and stayed the whitest wells.** Tim
    saw them cloud as the strongest sulfate went in. They are already white in the 21:51 photo, taken
-   minutes after the fill.
+   minutes after the fill. In every one of the 1,376 photos through the wrap, each is brighter than the
+   filled wells around it (by at least 5 L* for C7, and 8–11 L* for the others), so it stayed white
+   throughout ([check of 11-30](fog_check_output.txt)).
 2. **The wells with 2–4 mM of both barium and sulfate ended with a faint grey deposit.** Tim saw no
    white in them by eye on 11-20, but the 11-20 photo, taken with the wrap off, shows it. The clearest
    are **E1, F4 and G5** (4 + 4 mM, with NaCl) and **E4 and D6** (2 + 4 mM, with NaCl), all in the
@@ -47,6 +49,11 @@ first measurement of every well in every photo, set against each well's composit
    (C6, H7, G9) and 0.8 (H2); the NaCl blanks didn't (−1.2 to +0.7). By 13:05 on 11-17 (15 h) there
    are visible drops on the wrap over H2, A6 and E5, and by the end over most of the wells without
    NaCl. A few NaCl wells got drops by the end too (F9, F10, F12, D10, B3, B5).
+   - **It's the missing NaCl, not where the wells sit.** In run 1, 18 of the 20 wells without NaCl
+     brightened more than the NaCl wells around them (median +4.0 L*, Wilcoxon p = 7 × 10⁻⁴). The two
+     that didn't, A3 and D12, are at the plate's edges. The gap between the two groups was about
+     +1.4 L* at 2 h and still growing at 4.6 h (+4.2) ([check of 11-30](fog_check_output.txt);
+     [photos](#drops-on-the-wrap)).
    - **Why:** 1 M NaCl lowers water's vapour pressure by about 3 % (water activity 0.967 at 25 °C). The
      air over a well without NaCl is wetter, so the wrap reaches its dew point there first: at 22 °C,
      about 0.5 °C sooner than over a NaCl well.
@@ -95,6 +102,15 @@ B5, C4, B10, F12, B12, D12 and A6, reflections cover most of the floor in both p
 *Changes in brightness within each run of photos, each run zeroed at its own start (the picture jumped
 at the start of runs 2 and 3, so the runs can't be joined). Only the water blanks change, and their wells have no barium or
 sulfate: it's the wrap fogging.*
+
+<a name="drops-on-the-wrap"></a>
+
+![Three photos through the wrap, at 4.7, 15 and 72 h, with the wells without NaCl ringed](drops_on_wrap_no_nacl.jpg)
+
+*The wrap at 4.7 h, 15 h and 72 h. Orange rings: the 20 wells without NaCl. At 4.7 h the fog is only
+measurable (about +4 L*); by 15 h a fine fog shows in several rings; by 72 h there are discs of drops in
+nearly every ring, and in only a few unringed wells, mostly near F10–F12. Each photo is registered to
+the 11-20 photo, and that photo's grid is carried back ([`drops_figure.py`](tools/drops_figure.py)).*
 
 ## What's still unknown
 
@@ -192,9 +208,14 @@ blind spots. What to change:
   make, whiteness at the start and end, and the fog and drop measures.
 - [`wells_by_photo.csv.gz`](wells_by_photo.csv.gz): every well in every photo, with its L* mean,
   spread and 90th percentile, RGB, the segment and the alignment shift.
+- [`fog_check_output.txt`](fog_check_output.txt): the check of 11-30, from `tools/fog_check.py`. It sets
+  each well without NaCl against the NaCl wells around it, and each 20 mM control against the wells
+  around it in every photo through the wrap.
 - [`tools/`](tools/): `grid_final.py` (the 11-20 grid), `reg.py` and `measure.py` (registration and
-  measurement), `analyze.py` (the table, the statistics and the three charts), and `gallery.py` (the
-  close-ups). They need opencv-python-headless, numpy, scipy, matplotlib and Pillow:
+  measurement), `analyze.py` (the table, the statistics and the three charts), `gallery.py` (the
+  close-ups), `fog_check.py` (the check above) and `drops_figure.py` (the three ringed photos; it needs
+  `20261117_022931.jpg`, `20261117_130531.jpg`, `20261119_221331.jpg` and `20261120_135140.jpg` from
+  parts 1 and 4 of the release). They need opencv-python-headless, numpy, scipy, matplotlib and Pillow:
 
 ```
 gh release download plate-a-photos --repo vertical-cloud-lab/digital-wetlab --dir /tmp/pa/rel
@@ -202,6 +223,8 @@ gh release download plate-a-photos --repo vertical-cloud-lab/digital-wetlab --di
 python tools/measure.py "/tmp/pa/photos/ot-2 experiment pics" ../plate-a-photos/photos.csv tools/final_photo_grid.json /tmp/pa/work
 python tools/analyze.py /tmp/pa/work/wells_by_photo.csv ../hand_fill_drops.csv /tmp/pa/out
 python tools/gallery.py "/tmp/pa/photos/ot-2 experiment pics" /tmp/pa/work/centres.json ../hand_fill_drops.csv /tmp/pa/out/plate_a_wells.csv /tmp/pa/out/before_after_wells.jpg
+python tools/fog_check.py wells_by_photo.csv.gz ../hand_fill_drops.csv > fog_check_output.txt
+python tools/drops_figure.py "/tmp/pa/photos/ot-2 experiment pics" tools/final_photo_grid.json ../hand_fill_drops.csv /tmp/pa/out
 ```
 
 **Limits of this analysis:**
