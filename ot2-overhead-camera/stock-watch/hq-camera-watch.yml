@@ -1,0 +1,30 @@
+# Daily stock check for the Raspberry Pi HQ Camera (C/CS-mount, SC1220) for the OT-2 overhead
+# camera rebuild (issue 92). To turn it on, a maintainer copies this file to
+# .github/workflows/hq-camera-watch.yml on main (the Claude app can't write workflow files).
+# To turn it off, delete it there, or add the `hq-camera-ordered` label to issue 92.
+# See ot2-overhead-camera/stock-watch/README.md.
+name: HQ Camera stock watch
+
+on:
+  schedule:
+    - cron: "23 15 * * *" # every day at 15:23 UTC (8:23 in Provo)
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write # edit the status comment, post a stock alert, add the stop label
+
+concurrency:
+  group: hq-camera-watch
+  cancel-in-progress: false
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check sellers and update issue 92
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 -I ot2-overhead-camera/stock-watch/hq_camera_watch.py --issue 92 --notify timothy-commins
