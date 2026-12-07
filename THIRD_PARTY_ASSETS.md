@@ -17,3 +17,6 @@ branches rather than `main`.
 | `drafts/problem-approach-outcome-overview.png` | The lab's figure, with three oilfield-scale photos (scaled pipe cross-section, vessel of scale, 7" tubing) from published sources not recorded here |
 | `drafts/hte-platform.png` | The lab's photos, with a Gaussian-process surrogate plot inset from a source not recorded here |
 | `drafts/main_proposal_final.pdf` | Embeds the two figures above |
+| `docs/hiyer-poster-2026/assets/pipe_scale_public_domain.jpg` | [Limescale-in-pipe.jpg](https://commons.wikimedia.org/wiki/File:Limescale-in-pipe.jpg), A. Yu. Lebedev, public domain (Wikimedia Commons) |
+| `docs/hiyer-poster-2026/assets/logo_byu_me.png`, `logo_hiyer.png` | BYU Mechanical Engineering and HIYER program logos, from the student's own draft poster (issue 99); BYU marks |
+| `docs/hiyer-poster-2026/HIYER_poster_Williams_draft.pptx`, `preview.png` | Embed the three images above |
