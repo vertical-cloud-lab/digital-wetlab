@@ -20,7 +20,7 @@ FONT = 'Arial'
 I = Inches
 
 # ---------------------------------------------------------------- the numbers behind the chart and the bullets
-# Same rules as PR 84's plate A analysis: a cup "showed mineral" if its whiteness in the 72 h photo (cover off) is
+# Same rules as PR 84's plate A analysis: a cup "showed mineral" if its whiteness in the final photo (88 h, cover off) is
 # more than 2 SD above the 25 clear cups; "glare" = the 12 cups the plate A README says reflections hide.
 rows = list(csv.DictReader(open(f'{A}/plate_a_wells.csv')))
 f = lambda r, k: float(r[k])
@@ -93,6 +93,9 @@ def rect(x, y, w, h, fill, shape=MSO_SHAPE.RECTANGLE, name=None, line=None, lw=N
     else:
         r.line.color.rgb = line; r.line.width = Pt(lw)
     r.shadow.inherit = False
+    st = r._element.find(qn('p:style'))      # drop the theme style, so no renderer adds its shadow
+    if st is not None:
+        r._element.remove(st)
     if name: r.name = name
     return r
 
@@ -154,7 +157,7 @@ y = section(y, 'THE PROBLEM', [
     'Mineral **buildup clogs pipes**, costing oil and gas about **$1.4B a year**¹'], 'Problem')
 y = section(y, 'WHAT WE DID', [
     'Filled **84 tiny cups** by hand, most with salts that form **barium sulfate**',
-    'A **phone** took a photo **every 2 minutes for 3 days**',
+    'A **phone** took **1,381 photos** over almost **4 days**',
     'A chemistry program predicted **how much mineral** each cup could make'], 'Methods')
 y = section(y, 'WHAT WE FOUND', [
     '**Enough mineral** had to form for the camera to see it',
@@ -179,7 +182,8 @@ y = 0.95
 head = ['The camera only saw\n**mineral buildup** in cups\nthat could make\n**enough** of it.']   # breaks set by hand
 h = fit(head, 70, MW, line=0.96)
 text(MX, y, MW, h, head, size=70, color=WHITE, line=0.96, name='Main finding'); y += h + 0.3
-sub = ['Cups that could make only a **tiny amount** **looked clear**, even though chemistry said mineral **could** form.']
+sub = [f'**{len(tiny) - sum(tiny)} of {len(tiny)}** cups that could make only a **tiny amount** **looked clear**, '
+       'even though chemistry said mineral **could** form.']
 h = fit(sub, 36, MW, line=1.0)
 text(MX, y, MW, h, sub, size=36, color=PALE, bold_color=WHITE, line=1.0, name='What it means'); y += h + 0.5
 
@@ -187,28 +191,34 @@ T, G, PG = 1.72, 0.08, 0.27               # tile, gap inside a pair, gap between
 PW = 2 * T + G
 x0 = MX + (MW - (3 * PW + 2 * PG)) / 2
 cups = [('G8', 'A lot', '1,160 µg could form', 'white right away'),
-        ('E1', 'Some', '227 µg could form', 'specks by day 3'),
-        ('E3', 'A tiny amount', '12 µg could form', 'stayed clear')]
+        ('E1', 'Some', '227 µg could form', 'specks by the end'),
+        ('E3', 'A tiny amount', '12 µg could form', 'clear at the end')]
 ty = y
 for i, (w, amount, ug, verdict) in enumerate(cups):
     x = x0 + i * (PW + PG)
     text(x, ty, PW, 0.5, [[(amount, True), (f'  ({w})', False)]], size=26, color=WHITE, align=PP_ALIGN.CENTER,
          name=f'{w} amount')
     text(x, ty + 0.52, PW, 0.36, [ug], size=20, color=PALE, align=PP_ALIGN.CENTER, name=f'{w} could form')
-    for j, (k, lab) in enumerate((('before', 'start'), ('after', 'day 3'))):
+    for j, (k, lab) in enumerate((('before', 'start'), ('after', 'end'))):
         pic(f'{A}/well_{w}_{k}.png', x + j * (T + G), ty + 0.98, T, T, name=f'{w} {lab}')
         text(x + j * (T + G), ty + 1.02 + T, T, 0.34, [lab], size=19, color=PALE, align=PP_ALIGN.CENTER,
              name=f'{w} {lab} label')
     text(x, ty + 1.44 + T, PW, 0.46, [f'**{verdict}**'], size=26, color=GOLD, align=PP_ALIGN.CENTER,
          name=f'{w} verdict')
 y = ty + 2.05 + T
-cap = ['E1 and E3 were **equally overloaded**, but E1 could make **19× more** mineral. Only E1 showed it.']
+cap = ['Cups E1 and E3 were both **overloaded**, but E1 could make **19×\u00a0more** mineral. '
+       'The camera saw mineral **only in E1**.']
 h = fit(cap, 26, MW, line=1.0)
 text(MX, y, MW, h, cap, size=26, color=PALE, bold_color=WHITE, align=PP_ALIGN.CENTER, name='Close-up caption')
+y += h + 0.15
+key = ['µg: a millionth of a gram. 110 µg is about one grain of table salt.',
+       'The bright white dashes in the photos are reflections of the room lights.']
+h = fit(key, 20, MW, after=2)
+text(MX, y, MW, h, key, size=20, color=PALE, align=PP_ALIGN.CENTER, after=2, name='Key to the close-ups')
 y += h
 
 QS = 3.7
-qx, qy = CX0 + (CW - QS) / 2, max(y + 0.55, 12.9)
+qx, qy = CX0 + (CW - QS) / 2, max(y + 0.45, 12.9)
 rect(qx, qy, QS, QS, WHITE, name='QR backing')
 pic(f'{A}/qr_results.png', qx + 0.15, qy + 0.15, QS - 0.3, QS - 0.3, name='QR: full results')
 qc = ['**Scan for the full results:**\nevery cup, every photo, and the code']
@@ -223,30 +233,41 @@ def label(y, t, name):
 
 label(0.45, 'WHY IT MATTERS', 'Why heading')
 pic(f'{A}/pipe_scale_public_domain.jpg', RX, 0.98, w=3.05, name='Pipe photo')
-text(RX + 3.3, 0.92, RW - 3.3, 1.05, ['**$1.4B**'], size=66, color=NAVY, name='Cost number')
+text(RX + 3.3, 0.92, RW - 3.3, 1.12, ['**$1.4B**'], size=66, color=NAVY, name='Cost number')
 cost = ['**a year:** what mineral buildup costs the oil and gas industry¹']
 text(RX + 3.3, 2.05, RW - 3.3, fit(cost, 21, RW - 3.3), cost, size=21, name='Cost text')
 text(RX, 3.72, RW, 0.4, ['Mineral buildup inside a pipe. Photo: A. Yu. Lebedev, public domain (Wikimedia Commons)'],
      size=11.5, color=GREY, name='Pipe photo credit')
 
-label(4.35, 'OUR TEST PLATE AFTER 3 DAYS', 'Plate heading')
+label(4.35, 'OUR TEST PLATE AT THE END', 'Plate heading')
 pp = pic(f'{A}/plate_after_72h.jpg', RX, 4.88, h=4.25, name='Plate photo')
+# Bigger cup tags over the small ones prep_assets.py drew into the photo. Pixel boxes of those tags, found by their
+# navy colour in plate_after_72h.jpg (1462 x 2000 px): G8 sits left of its ring, E3 and E1 right of theirs.
+PS = 4.25 / 2000                          # inches per photo pixel
+for w, (px0, px1, pyc), ring_side in (('G8', (747, 916, 844.5), 'right'), ('E3', (894, 1064, 1541.5), 'left'),
+                                     ('E1', (925, 1094, 1799.0), 'left')):
+    bw, bh = 0.58, 0.4
+    bx = RX + (px1 * PS - bw if ring_side == 'right' else px0 * PS)
+    by = 4.88 + pyc * PS - bh / 2
+    rect(bx, by, bw, bh, NAVY, shape=MSO_SHAPE.ROUNDED_RECTANGLE, name=f'Plate tag {w}')
+    text(bx, by, bw, bh, [f'**{w}**'], size=20, color=WHITE, align=PP_ALIGN.CENTER, anchor=MSO_ANCHOR.MIDDLE,
+         name=f'Plate tag {w} text')
 nx = RX + pp.width / 914400 + 0.25
-notes = ['**96 tiny cups**, 84 used', '**A few drops** in each', '**Bright white:** the strongest mixes',
+notes = ['**96 tiny cups**, 84 used', '**A few drops** in each', '**Bright white:** cups that could make the most',
          '**Rings:** the three close-ups']
 text(nx, 4.95, RX + RW - nx, 4.2, notes, size=21, bold_color=NAVY, after=10, bullet=0.25, name='Plate notes')
 
-# Dot chart: one dot per readable cup. Filled = mineral showed in the 72 h photo; hollow = looked clear.
-label(9.45, 'WHAT THE CAMERA SAW', 'Chart heading')
+# Dot chart: one dot per readable cup. Filled = the camera saw mineral in the final photo; hollow = looked clear.
+label(9.32, 'WHAT THE CAMERA SAW', 'Chart heading')
 D, P = 0.31, 0.395                        # dot diameter, dot pitch (12 dots a row)
 def dot(x, y, seen, name):
     return rect(x, y, D, D, ORANGE if seen else WHITE, shape=MSO_SHAPE.OVAL, name=name,
                 line=None if seen else RING, lw=None if seen else 2.0)
-ly = 9.98
-dot(RX, ly + 0.04, True, 'Legend: showed mineral')
-text(RX + 0.42, ly, 2.6, 0.38, ['showed mineral'], size=19, name='Legend label: showed mineral')
-dot(RX + 2.75, ly + 0.04, False, 'Legend: looked clear')
-text(RX + 3.17, ly, 2.4, 0.38, ['looked clear'], size=19, name='Legend label: looked clear')
+ly = 9.84
+dot(RX, ly + 0.04, True, 'Legend: camera saw mineral')
+text(RX + 0.42, ly, 2.7, 0.38, ['camera saw mineral'], size=19, name='Legend label: camera saw mineral')
+dot(RX + 3.25, ly + 0.04, False, 'Legend: looked clear')
+text(RX + 3.67, ly, 2.4, 0.38, ['looked clear'], size=19, name='Legend label: looked clear')
 
 def dots_row(y, head, flags, frac, name):
     text(RX, y, RW, 0.4, [head], size=21, bold_color=NAVY, name=f'{name} label')
@@ -254,35 +275,36 @@ def dots_row(y, head, flags, frac, name):
     for k, seen in enumerate(sorted(flags, reverse=True)):
         dot(RX + (k % 12) * P, y + (k // 12) * P, seen, f'{name} cup {k + 1}')
     nrow = (len(flags) + 11) // 12
-    text(RX + 12 * P + 0.1, y + (nrow * P - P) / 2 - 0.12, RW - 12 * P - 0.1, 0.6, [f'**{frac}**'], size=30,
-         color=NAVY, align=PP_ALIGN.RIGHT, name=f'{name} count')
-    return y + nrow * P + 0.12
+    cx, cw = RX + 12 * P + 0.1, RW - 12 * P - 0.1        # the count, top-aligned with the dots, "seen" under it
+    text(cx, y - 0.1, cw, 0.5, [f'**{frac}**'], size=30, color=NAVY, align=PP_ALIGN.RIGHT, name=f'{name} count')
+    text(cx, y + 0.38, cw, 0.36, ['seen'], size=22, color=NAVY, align=PP_ALIGN.RIGHT, name=f'{name} count, seen')
+    return max(y + nrow * P, y + 0.74) + 0.1
 
-y = dots_row(10.55, 'Could make **110 µg or more**', lots, f'{sum(lots)} of {len(lots)}', 'Lots')
-y = dots_row(y + 0.08, 'Overloaded, but could make **12 µg or less**', tiny, f'{sum(tiny)} of {len(tiny)}', 'Tiny')
-cc = ['One dot per cup. µg: a millionth of a gram; 110 µg is about one grain of table salt. '
+y = dots_row(10.4, 'Could make **enough** (110 µg or more)', lots, f'{sum(lots)} of {len(lots)}', 'Lots')
+y = dots_row(y + 0.08, 'Could make only a **tiny amount** (12 µg or less)', tiny, f'{sum(tiny)} of {len(tiny)}', 'Tiny')
+cc = ['One dot per cup; every cup shown was overloaded. No cup fell between 12 and 110 µg. '
       'Not shown: 12 cups hidden by glare, and 25 that could form no mineral (none showed any).']
-text(RX, y + 0.05, RW, fit(cc, 15, RW), cc, size=15, color=GREY, name='Chart caption')
-CHART_END = y + 0.05 + fit(cc, 15, RW)
+text(RX, y + 0.05, RW, fit(cc, 17, RW), cc, size=17, color=GREY, name='Chart caption')
+CHART_END = y + 0.05 + fit(cc, 17, RW)
 
-label(14.75, 'MORE ONLINE', 'More heading')
-qrs = [('qr_sop3d', '**How we did it**\n3-D animation'), ('qr_photos', '**Every photo**\n1,381 in all'),
+label(14.85, 'MORE ONLINE', 'More heading')
+qrs = [('qr_sop3d', '**How we did it**\n3-D animation'), ('qr_photos', '**All 1,381**\nplate photos'),
        ('qr_repo', '**Code and data**')]
 QW = 1.55
 for i, (k, t) in enumerate(qrs):
     x = RX + i * ((RW - QW) / 2)
-    pic(f'{A}/{k}.png', x, 15.27, QW, QW, name=f'QR: {t.splitlines()[0].strip("*")}')
-    text(x - 0.35, 16.9, QW + 0.7, 0.7, [t], size=17, align=PP_ALIGN.CENTER,
+    pic(f'{A}/{k}.png', x, 15.36, QW, QW, name=f'QR: {t.splitlines()[0].strip("*")}')
+    text(x - 0.35, 16.99, QW + 0.7, 0.7, [t], size=17, align=PP_ALIGN.CENTER,
          name=f'{t.splitlines()[0].strip("*")} label')
 
 refs = ['¹ A. Hamza et al., Energy & Fuels 35, 14401–14421 (2021), doi:10.1021/acs.energyfuels.1c02177',
-        'Overloaded: saturation index above 0. Amount that could form: PHREEQC (pitzer.dat, 25 °C) for a 250 µL cup. '
-        'Showed mineral: whiteness (CIE L*) more than 2 SD above clear cups in the 72 h photo.',
+        'Overloaded: saturation index above 0. Amount that could form: PHREEQC (pitzer.dat, 25\u00a0°C) for a 250\u00a0µL cup. '
+        'Camera saw mineral: whiteness (CIE L*) more than 2\u00a0SD above clear cups in the final photo (88\u00a0h, cover off).',
         'Part of the High Impact BYU Experiential Research (HIYER) program, BYU Mechanical Engineering.']
-text(RX, 17.85, RW, fit(refs, 12, RW, after=3), refs, size=12, color=GREY, after=3,
+text(RX, 17.92, RW, fit(refs, 12, RW, after=3), refs, size=12, color=GREY, after=3,
      name='References and acknowledgements')
-print('right: chart ends at', round(CHART_END, 2), '(MORE ONLINE at 14.75); refs end at',
-      round(17.85 + fit(refs, 12, RW, after=3), 2))
+print('right: chart ends at', round(CHART_END, 2), '(MORE ONLINE at 14.85); refs end at',
+      round(17.92 + fit(refs, 12, RW, after=3), 2))
 
 prs.save(OUT)
 print('saved', OUT, '| threshold', round(THRESH, 2), 'L* | lots', sum(lots), '/', len(lots), '| tiny', sum(tiny), '/', len(tiny))

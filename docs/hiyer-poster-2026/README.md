@@ -21,11 +21,11 @@ words in bold. The earlier, more technical draft is at
 |---|---|---|
 | scale | mineral buildup | "scale" reads as size |
 | supersaturated (saturation index above 0) | overloaded: water holding more dissolved mineral than it can keep dissolved | defined in THE PROBLEM; used again in the centre |
-| same saturation index | "equally overloaded" | |
+| same saturation index (E1 and E3) | "both overloaded" | "equally overloaded, but 19× more" read as a contradiction to a first-time reader |
 | well (of a 96-well plate) | tiny cup | on an oil and gas poster, "well" reads as an oil well |
-| deposit detected (whiteness above the clear cups) | showed mineral | |
+| deposit detected (whiteness above the clear cups) | camera saw mineral, "seen" | one phrase for it everywhere; the opposite is always "clear" |
 | detection limit | the smallest amount the camera can see | |
-| 0 h / 72 h | start / day 3 | |
+| 0 h / 88 h | start / end | the last photo, cover off, is from 88 h; the time-lapse ran 72 h with two gaps |
 | PHREEQC | a chemistry program | named in the small print |
 | OT-2 | the lab robot | |
 
@@ -41,31 +41,41 @@ words in bold. The earlier, more technical draft is at
 | QR labels, references | 13.5, 11 pt | 17, 12 pt |
 
 Each sidebar section has three bullets of at most two lines. The log-scale chart of saturation index against the
-amount each cup could form is replaced by a one-dot-per-cup chart. The technical chart is still in the
+amount each cup could form is replaced by a one-dot-per-cup chart, whose rows use the centre's words ("enough",
+"a tiny amount"). The technical chart is still in the
 [first reply's folder](https://github.com/vertical-cloud-lab/digital-wetlab/tree/14cd1ce/docs/hiyer-poster), in case
 a judge asks about saturation index.
+
+A second read by a fresh agent, as a non-chemist, led to these changes: a number in the centre ("35 of 36"), the
+meaning of µg and of the white dashes (light reflections) next to the close-ups, "seen" under each count, larger
+cup tags on the plate photo, and "cups that could make the most" in place of "the strongest mixes".
 
 ## The main message
 
 > **The camera only saw mineral buildup in cups that could make enough of it.**
-> Cups that could make only a tiny amount looked clear, even though chemistry said mineral could form.
+> 35 of 36 cups that could make only a tiny amount looked clear, even though chemistry said mineral could form.
 
 From the plate A analysis on [PR 84](https://github.com/vertical-cloud-lab/digital-wetlab/pull/84)
 ([results write-up](https://github.com/vertical-cloud-lab/digital-wetlab/blob/263ca34/docs/baso4-sop-3d/protocol/plate-a-results/README.md)):
 
-- **11 of 11** readable cups that could form 110 µg of barium sulfate or more showed mineral at 72 h. Glare hides 9 more.
+- **11 of 11** readable cups that could form 110 µg of barium sulfate or more showed mineral in the final photo
+  (88 h, cover off). Glare hides 9 more.
 - **1 of 36** readable overloaded cups that could form 12 µg or less did: D8, for no known reason.
 - **E1** (4 + 4 mM in 1 M NaCl) and **E3** (0.2 + 2 mM in water) have the same saturation index, 3.2. E1 could form
   227 µg, 19 times E3's 12 µg. E1 grew grey specks; E3 stayed clear.
+- **No cup fell between 12 and 110 µg,** so the camera's limit is somewhere in that range. The phone took a photo
+  every 2 minutes, but stopped twice, so the photos cover 46 of the first 72 hours
+  ([photo record](https://github.com/vertical-cloud-lab/digital-wetlab/blob/263ca34/docs/baso4-sop-3d/protocol/plate-a-photos/README.md#when-there-are-photos)).
+  The poster says "1,381 photos over almost 4 days": 1,380 in the three runs and the final one at 88 h.
 
 ## Where everything comes from
 
 | On the poster | Source |
 |---|---|
-| Dot chart and its counts | [`assets/plate_a_wells.csv`](assets/plate_a_wells.csv), the plate A per-well table copied unchanged from PR 84 at [`263ca34`](https://github.com/vertical-cloud-lab/digital-wetlab/blob/263ca34/docs/baso4-sop-3d/protocol/plate-a-results/plate_a_wells.csv) (sha256 `709e0536…71bbb9`). [`scripts/build_poster.py`](scripts/build_poster.py) recounts it on every build, and stops if the counts no longer match the text. "Showed mineral": whiteness in the 72 h photo, cover off, more than 2 SD (10.75 L*) above the 25 clear cups. Left out: the 12 cups PR 84 says glare hides, and the 25 that could form no mineral (blanks, single salts and the 9 mixes below saturation; none showed any). |
+| Dot chart and its counts | [`assets/plate_a_wells.csv`](assets/plate_a_wells.csv), the plate A per-well table copied unchanged from PR 84 at [`263ca34`](https://github.com/vertical-cloud-lab/digital-wetlab/blob/263ca34/docs/baso4-sop-3d/protocol/plate-a-results/plate_a_wells.csv) (sha256 `709e0536…71bbb9`). [`scripts/build_poster.py`](scripts/build_poster.py) recounts it on every build, and stops if the counts no longer match the text. "Camera saw mineral": whiteness in the final photo (88 h, cover off), more than 2 SD (10.75 L*) above the 25 clear cups. Left out: the 12 cups PR 84 says glare hides, and the 25 that could form no mineral (blanks, single salts and the 9 mixes below saturation; none showed any). |
 | "110 µg is about one grain of table salt" | A table-salt grain is a cube of sodium chloride (2.16 g/cm³): about 60 µg at 0.3 mm across, about 140 µg at 0.4 mm. |
-| Well close-ups (G8, E1, E3; F4 spare) | Cut from the original 4608 × 3456 photos `20261116_215131.jpg` (just after the fill, no cover) and `20261120_135140.jpg` (72 h, cover off), from the draft release `plate-a-photos`; both matched their sha256 in `photos.csv`. The PR 84 well grid places the wells in the 72 h photo; the first photo is matched to it with SIFT and RANSAC ([`scripts/crops.py`](scripts/crops.py)). |
-| Plate photo | The 72 h photo, cropped to the plate, with the three close-up cups ringed ([`scripts/prep_assets.py`](scripts/prep_assets.py)) |
+| Well close-ups (G8, E1, E3; F4 spare) | Cut from the original 4608 × 3456 photos `20261116_215131.jpg` (just after the fill, no cover) and `20261120_135140.jpg` (88 h, cover off), from the draft release `plate-a-photos`; both matched their sha256 in `photos.csv`. The PR 84 well grid places the wells in the 88 h photo; the first photo is matched to it with SIFT and RANSAC ([`scripts/crops.py`](scripts/crops.py)). |
+| Plate photo | The 88 h photo, cropped to the plate, with the three close-up cups ringed ([`scripts/prep_assets.py`](scripts/prep_assets.py)). The poster lays larger PowerPoint tags (G8, E3, E1) over the small ones drawn into the photo. |
 | $1.4B | Figure 1 of the ACS PRF proposal ([`drafts/problem-approach-outcome-overview.png`](../../drafts/problem-approach-outcome-overview.png): "Scale precipitates cause $1.4B/year in damage"), which gives no source. An earlier draft ([`drafts/draft.tex`](../../drafts/draft.tex), line 87) attributes it to Hamza et al., *Energy & Fuels* 35, 14401–14421 (2021), [doi:10.1021/acs.energyfuels.1c02177](https://doi.org/10.1021/acs.energyfuels.1c02177), as the cost of inorganic scale. **Check the number in the paper before printing:** its abstract doesn't state it, and the proposal's bibliography entry lists the wrong authors (Crossref: Ahmed Hamza, Ibnelwaleed A. Hussein, Rem Jalab, Mohammed Saad, Mohamed Mahmoud). |
 | Pipe photo | [Limescale-in-pipe.jpg](https://commons.wikimedia.org/wiki/File:Limescale-in-pipe.jpg), A. Yu. Lebedev, public domain (Wikimedia Commons). It replaces the draft's pipe photo, whose source isn't recorded (`THIRD_PARTY_ASSETS.md`). |
 | Logos | From Michael's draft poster |
