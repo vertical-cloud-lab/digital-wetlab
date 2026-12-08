@@ -1,8 +1,10 @@
 #!/bin/bash
-# Preview without PowerPoint or LibreOffice: rebuild the slide as HTML and screenshot it with headless Chrome.
-# usage: scripts/render_preview.sh HIYER_poster_Williams_draft.pptx /tmp/preview preview.png
+# Preview: render the .pptx itself with LibreOffice (Liberation Sans stands in for Arial, with the same metrics),
+# then rasterise the PDF. Needs libreoffice-impress and poppler-utils.
+# usage: scripts/render_preview.sh HIYER_poster_Williams_draft.pptx /tmp/preview preview.png [dpi]
 set -e
-here=$(cd "$(dirname "$0")" && pwd)
-rm -rf "$2"; python3 -P "$here/preview_html.py" "$1" "$2"
-timeout 120 google-chrome --headless=new --no-sandbox --disable-gpu --hide-scrollbars --force-device-scale-factor=1 \
-  --window-size=2563,1920 --screenshot="$(realpath "$3")" "file://$2/preview.html" >/dev/null 2>&1
+rm -rf "$2"; mkdir -p "$2"
+cp "$1" "$2/poster.pptx"
+(cd "$2" && timeout 300 soffice --headless --convert-to pdf poster.pptx >/dev/null 2>&1)
+pdftoppm -png -r "${4:-96}" -singlefile "$2/poster.pdf" "$2/poster"
+cp "$2/poster.png" "$3"
