@@ -110,16 +110,19 @@ jobs:
           filter: blob:none     # ...without historical blobs (i.e., low total size)
 
       # Join the lab tailnet as an ephemeral node (removed when the job ends) so sessions
-      # can reach the OT-2 stream-camera Pi. Same OAuth client as byu-vcl, scoped to
-      # tag:stream-cam-test. What the runner can reach is set by
+      # can reach the OT-2 camera and robot-link Pi (rpi-5-hwih). This repo has its own
+      # federated identity (GitHub OIDC trust credential, no stored secret; needs
+      # id-token: write above), scoped to tag:rpi-5-hwih only, so runs here can't reach
+      # other repos' Pis. byu-vcl's OAuth client is not used: it refuses to mint a node
+      # with tag:stream-cam-test alone. What the runner can reach is set by
       # vertical-cloud-lab/tailscale-policy (SSH within the tag, tcp:22 only).
       - name: Connect to Tailscale
         continue-on-error: true
         uses: tailscale/github-action@v4
         with:
           oauth-client-id: ${{ secrets.TS_OAUTH_CLIENT_ID }}
-          oauth-secret: ${{ secrets.TS_OAUTH_SECRET }}
-          tags: tag:stream-cam-test
+          audience: ${{ secrets.TS_AUDIENCE }}
+          tags: tag:rpi-5-hwih
 
       # Copilot-style model selector: @claude+<model>[:<effort>]
       # Examples: @claude, @claude+opus-5, @claude+opus-4.8:max, @claude:high
